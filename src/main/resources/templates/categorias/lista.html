@@ -1,14 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
+<head th:replace="~{fragments/layout :: cabeca('Categorias')}"></head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Categorias - BiblioTec</title>
   <link rel="stylesheet" th:href="@{/css/categorias.css}">
 </head>
 <body>
-
+<nav th:replace="~{fragments/layout :: menu('categorias')}"></nav>
 <h1>Lista de Categorias</h1>
 
 <p class="mensagem"

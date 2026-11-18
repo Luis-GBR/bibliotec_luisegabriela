@@ -1,12 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
+<head th:replace="~{fragments/layout :: cabeca('Livros')}"></head>
     <meta charset="UTF-8">
     <title>Cadastro de Livro | BiblioTec</title>
 </head>
 <body>
-
+<nav th:replace="~{fragments/layout :: menu('livros')}"></nav>
 <h1>Cadastro de Livro</h1>
 
 <form th:action="@{/livros}" th:object="${livro}" method="post">
