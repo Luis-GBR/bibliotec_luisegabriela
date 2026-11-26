@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: cabeca('Empréstimos')}"></head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BiblioTec</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a th:href="@{/}" class="nav-link">Início</a>
+            <a th:href="@{/livros}" class="nav-link">Livros</a>
+            <a th:href="@{/categorias}" class="nav-link">Categorias</a>
+            <a th:href="@{/leitores}" class="nav-link">Leitores</a>
+            <a th:href="@{/emprestimos}" class="nav-link active">Empréstimos</a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Empréstimos</h1>
+                <p class="page-subtitle">
+                    Gerencie os empréstimos e as devoluções da biblioteca.
+                </p>
+            </div>
+
+            <a class="primary-button" th:href="@{/emprestimos/novo}">
+                + Novo empréstimo
+            </a>
+        </header>
+
+        <p class="success-message"
+           th:if="${mensagem}"
+           th:text="${mensagem}">
+        </p>
+
+        <p class="error-message"
+           th:if="${erro}"
+           th:text="${erro}">
+        </p>
+
+        <section class="content-section">
+
+            <div class="section-heading">
+                <h2>Empréstimos registrados</h2>
+            </div>
+
+            <div class="empty-state"
+                 th:if="${#lists.isEmpty(emprestimos)}">
+
+                <p>Nenhum empréstimo registrado.</p>
+
+            </div>
+
+            <div class="table-container"
+                 th:unless="${#lists.isEmpty(emprestimos)}">
+
+                <table class="modern-table">
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Livro</th>
+                        <th>Leitor</th>
+                        <th>Emprestado em</th>
+                        <th>Devolução prevista</th>
+                        <th>Devolvido em</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="e : ${emprestimos}">
+
+                        <td th:text="${e.id}"></td>
+
+                        <td>
+                            <span class="book-title"
+                                  th:text="${e.livro.titulo}">
+                            </span>
+                        </td>
+
+                        <td th:text="${e.leitor.nome}"></td>
+
+                        <td th:text="${#temporals.format(e.dataEmprestimo, 'dd/MM/yyyy')}"></td>
+
+                        <td th:text="${#temporals.format(e.dataPrevistaDevolucao, 'dd/MM/yyyy')}"></td>
+
+                        <td th:text="${e.dataDevolucao != null ? #temporals.format(e.dataDevolucao, 'dd/MM/yyyy') : '—'}"></td>
+
+                        <td>
+                            <span class="availability-tag"
+                                  th:text="${e.status.rotulo}">
+                            </span>
+                        </td>
+
+                        <td class="table-actions">
+
+                            <form th:if="${e.status.name() == 'ATIVO'}"
+                                  th:action="@{/emprestimos/{id}/devolver(id=${e.id})}"
+                                  method="post">
+
+                                <button type="submit" class="edit-button">
+                                    Devolver
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            BiblioTec — Sistema de gerenciamento da biblioteca.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

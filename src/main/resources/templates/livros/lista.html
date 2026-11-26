@@ -1,88 +1,193 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head th:replace="~{fragments/layout :: cabeca('Livros')}"></head>
-    <meta charset="UTF-8">
-    <title>Livros | BiblioTec</title>
-</head>
+
 <body>
-<nav th:replace="~{fragments/layout :: menu('livros')}"></nav>
-<h1>Livros da biblioteca</h1>
 
-<p class="barra">
-    <a class="botao" th:href="@{/livros/novo}">Novo livro</a>
-    <a class="botao botao-secundario" th:href="@{/categorias}">Categorias</a>
-</p>
+<div class="dashboard">
 
-<form class="busca" th:action="@{/livros}" method="get">
-    <input type="text"
-           name="titulo"
-           placeholder="Digite o título do livro"
-           th:value="${titulo}">
+    <aside class="sidebar">
 
-    <button type="submit" class="botao">Buscar</button>
+        <div class="brand">
+            <div class="brand-icon">📚</div>
+            <h1>BiblioTec</h1>
+            <p>Gestão de biblioteca</p>
+        </div>
 
-    <a class="botao botao-secundario" th:href="@{/livros}">
-        Limpar
-    </a>
-</form>
+        <nav class="sidebar-nav">
 
-<p class="mensagem" th:if="${mensagem}" th:text="${mensagem}">
-    Mensagem
-</p>
-
-<table>
-    <caption>Livros cadastrados no BiblioTec</caption>
-
-    <thead>
-    <tr>
-        <th scope="col">ID</th>
-        <th scope="col">Título</th>
-        <th scope="col">Autor</th>
-        <th scope="col">ISBN</th>
-        <th scope="col">Categoria</th>
-        <th scope="col">Disponíveis</th>
-        <th scope="col">Ações</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    <tr th:each="livro : ${livros}">
-        <td th:text="${livro.id}">1</td>
-        <td th:text="${livro.titulo}">Título de exemplo</td>
-        <td th:text="${livro.autor}">Autor de exemplo</td>
-        <td th:text="${livro.isbn}">9780000000000</td>
-        <td th:text="${livro.categoria.nome}">Categoria</td>
-
-        <td th:text="|${livro.quantidadeDisponivel} de ${livro.quantidadeTotal}|">
-            3 de 3
-        </td>
-
-        <td>
-            <a class="botao"
-               th:href="@{/livros/{id}/editar(id=${livro.id})}">
-                Editar
+            <a th:href="@{ / }" class="nav-link">
+                <span>⌂</span> Início
             </a>
 
-            <form th:action="@{/livros/{id}/excluir(id=${livro.id})}"
-                  method="post"
-                  th:attr="data-titulo=${livro.titulo}"
-                  onsubmit="return confirmarExclusao(this)">
+            <a th:href="@{/livros}" class="nav-link active">
+                <span>▤</span> Livros
+            </a>
 
-                <button type="submit" class="botao botao-secundario">
-                    Excluir
+            <a th:href="@{/categorias}" class="nav-link">
+                <span>▦</span> Categorias
+            </a>
+
+            <a th:href="@{/leitores}" class="nav-link">
+                <span>♙</span> Leitores
+            </a>
+
+            <a th:href="@{/emprestimos}" class="nav-link">
+                <span>⇄</span> Empréstimos
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            BiblioTec © 2026
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <span class="page-subtitle">GERENCIAMENTO</span>
+                <h2>Livros</h2>
+                <p>Organize e acompanhe os livros do acervo.</p>
+            </div>
+
+            <a th:href="@{/livros/novo}" class="primary-button">
+                + Novo livro
+            </a>
+        </header>
+
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Acervo literário</h3>
+                    <p>Consulte os livros cadastrados na biblioteca.</p>
+                </div>
+            </div>
+
+            <form class="search-bar"
+                  th:action="@{/livros}"
+                  method="get">
+
+                <input type="text"
+                       name="titulo"
+                       placeholder="Pesquisar livro pelo título..."
+                       th:value="${titulo}">
+
+                <button type="submit" class="primary-button">
+                    Buscar
                 </button>
-            </form>
-        </td>
-    </tr>
 
-    <tr th:if="${#lists.isEmpty(livros)}">
-        <td colspan="7" class="vazio">
-            Nenhum livro encontrado.
-        </td>
-    </tr>
-    </tbody>
-</table>
+                <a th:href="@{/livros}" class="secondary-button">
+                    Limpar
+                </a>
+
+            </form>
+
+            <div th:if="${mensagem}"
+                 class="success-message"
+                 th:text="${mensagem}">
+                Mensagem
+            </div>
+
+            <div class="table-container">
+
+                <table class="modern-table">
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Livro</th>
+                        <th>Autor</th>
+                        <th>ISBN</th>
+                        <th>Categoria</th>
+                        <th>Disponibilidade</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="livro : ${livros}">
+
+                        <td th:text="${livro.id}">1</td>
+
+                        <td class="book-title"
+                            th:text="${livro.titulo}">
+                            Título do livro
+                        </td>
+
+                        <td th:text="${livro.autor}">
+                            Autor
+                        </td>
+
+                        <td th:text="${livro.isbn}">
+                            ISBN
+                        </td>
+
+                        <td>
+                            <span class="category-tag"
+                                  th:text="${livro.categoria.nome}">
+                                Categoria
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="availability-tag"
+                                  th:text="|${livro.quantidadeDisponivel} de ${livro.quantidadeTotal}|">
+                                3 de 3
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="table-actions">
+
+                                <a class="edit-button"
+                                   th:href="@{/livros/{id}/editar(id=${livro.id})}">
+                                    Editar
+                                </a>
+
+                                <form th:action="@{/livros/{id}/excluir(id=${livro.id})}"
+                                      method="post"
+                                      th:attr="data-titulo=${livro.titulo}"
+                                      onsubmit="return confirmarExclusao(this)">
+
+                                    <button type="submit" class="delete-button">
+                                        Excluir
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(livros)}">
+                        <td colspan="7" class="empty-state">
+                            Nenhum livro encontrado.
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            BiblioTec — Organização e conhecimento em um só lugar.
+        </footer>
+
+    </main>
+
+</div>
 
 <script>
     function confirmarExclusao(formulario) {

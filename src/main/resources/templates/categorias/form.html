@@ -1,43 +1,140 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/layout :: cabeca('Categorias')}"></head>
+<head th:replace="~{fragments/layout :: cabeca('Cadastro de Categoria')}"></head>
 
 <body>
 
-<nav th:replace="~{fragments/layout :: menu('categorias')}"></nav>
+<div class="dashboard">
 
-<h1 th:text="${categoria.id == null ? 'Nova categoria' : 'Editar categoria'}">
-    Nova categoria
-</h1>
+    <aside class="sidebar">
 
-<form class="formulario" th:action="@{/categorias}"
-      th:object="${categoria}" method="post">
+        <div class="brand">
+            <div class="brand-icon">📚</div>
+            <div>
+                <h1>BiblioTec</h1>
+                <span>Gestão de biblioteca</span>
+            </div>
+        </div>
 
-    <input type="hidden" th:field="*{id}">
+        <nav class="sidebar-nav">
 
-    <label for="nome">Nome</label>
-    <input type="text" id="nome" th:field="*{nome}" th:errorclass="campo-erro">
+            <a th:href="@{/}" class="nav-link">
+                <span>⌂</span> Início
+            </a>
 
-    <p class="erro" th:if="${#fields.hasErrors('nome')}"
-       th:errors="*{nome}">Erro no nome</p>
+            <a th:href="@{/livros}" class="nav-link">
+                <span>▤</span> Livros
+            </a>
 
-    <label for="descricao">Descrição</label>
-    <input type="text" id="descricao" th:field="*{descricao}" th:errorclass="campo-erro">
+            <a th:href="@{/categorias}" class="nav-link active">
+                <span>▦</span> Categorias
+            </a>
 
-    <p class="erro" th:if="${#fields.hasErrors('descricao')}"
-       th:errors="*{descricao}">Erro na descrição</p>
+            <a th:href="@{/leitores}" class="nav-link">
+                <span>♙</span> Leitores
+            </a>
 
-    <div class="acoes">
-        <button type="submit" class="botao">Salvar</button>
+            <a th:href="@{/emprestimos}" class="nav-link">
+                <span>⇄</span> Empréstimos
+            </a>
 
-        <a class="botao botao-secundario"
-           th:href="@{/categorias}">Cancelar</a>
-    </div>
+        </nav>
 
-</form>
+        <div class="sidebar-footer">
+            BiblioTec © 2026
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <span class="page-subtitle">GERENCIAMENTO</span>
+
+                <h2 th:text="${categoria.id == null ? 'Nova categoria' : 'Editar categoria'}">
+                    Nova categoria
+                </h2>
+
+                <p>Cadastre e organize as categorias da biblioteca.</p>
+            </div>
+        </header>
+
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Informações da categoria</h3>
+                    <p>Preencha os dados abaixo.</p>
+                </div>
+            </div>
+
+            <form class="modern-form"
+                  th:action="@{/categorias}"
+                  th:object="${categoria}"
+                  method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-grid category-form-grid">
+
+                    <div class="form-field">
+                        <label for="nome">Nome da categoria</label>
+
+                        <input type="text"
+                               id="nome"
+                               th:field="*{nome}"
+                               th:errorclass="campo-erro"
+                               placeholder="Ex.: Romance">
+
+                        <p class="form-error"
+                           th:if="${#fields.hasErrors('nome')}"
+                           th:errors="*{nome}">
+                        </p>
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label for="descricao">Descrição</label>
+
+                        <textarea id="descricao"
+                                  th:field="*{descricao}"
+                                  rows="5"
+                                  th:errorclass="campo-erro"
+                                  placeholder="Descreva essa categoria..."></textarea>
+
+                        <p class="form-error"
+                           th:if="${#fields.hasErrors('descricao')}"
+                           th:errors="*{descricao}">
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="primary-button">
+                        Salvar categoria
+                    </button>
+
+                    <a th:href="@{/categorias}" class="secondary-button">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="page-footer">
+            BiblioTec — Organização e conhecimento em um só lugar.
+        </footer>
+
+    </main>
+
+</div>
 
 </body>
 </html>

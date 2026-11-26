@@ -1,12 +1,209 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>BiblioTec</title>
-    <head th:replace="~{fragments/layout :: cabeca('Início')}"></head>
+
+<head th:replace="~{fragments/layout :: cabeca('Início')}"></head>
+
 <body>
-<nav th:replace="~{fragments/layout :: menu('inicio')}"></nav>
-<h1>BiblioTec</h1>
-<p>O sistema de empréstimos da biblioteca escolar está em construção.</p>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <div>
+                <h1>BiblioTec</h1>
+                <span>Biblioteca digital</span>
+            </div>
+        </div>
+
+        <span class="menu-label">MENU PRINCIPAL</span>
+
+        <nav class="sidebar-nav">
+
+            <a th:href="@{/}" class="nav-link selected">
+                <span>⌂</span> Visão geral
+            </a>
+
+            <a th:href="@{/livros}" class="nav-link">
+                <span>▤</span> Livros
+            </a>
+
+            <a th:href="@{/categorias}" class="nav-link">
+                <span>▦</span> Categorias
+            </a>
+
+            <a th:href="@{/leitores}" class="nav-link">
+                <span>♙</span> Leitores
+            </a>
+
+            <a th:href="@{/emprestimos}" class="nav-link">
+                <span>⇄</span> Empréstimos
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-decoration">📖</div>
+            <p>Um bom livro abre portas para novos mundos.</p>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">BiblioTec / Início</span>
+                <h2>Painel geral</h2>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">B</div>
+                <div>
+                    <strong>Biblioteca</strong>
+                    <span>Administrador</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+
+            <div class="welcome-text">
+                <span class="welcome-tag">SEJA BEM-VINDO</span>
+                <h2>Conhecimento que transforma.</h2>
+                <p>
+                    Organize livros, acompanhe leitores e gerencie
+                    os empréstimos em um só lugar.
+                </p>
+
+                <a th:href="@{/livros}" class="primary-button">
+                    Explorar biblioteca
+                    <span>→</span>
+                </a>
+            </div>
+
+            <div class="welcome-illustration">
+                <div class="book-circle">📚</div>
+                <span class="decoration-one">✦</span>
+                <span class="decoration-two">✧</span>
+            </div>
+
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <span class="section-subtitle">RESUMO DA BIBLIOTECA</span>
+                <h2>Visão geral</h2>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon green">▤</div>
+                <div>
+                    <span>Acervo</span>
+                    <strong th:text="${livros != null ? livros.size() : 0}">0</strong>
+                    <small>Livros cadastrados</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon orange">♙</div>
+                <div>
+                    <span>Comunidade</span>
+                    <strong>2</strong>
+                    <small>Leitores cadastrados</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon purple">⇄</div>
+                <div>
+                    <span>Movimentação</span>
+                    <strong>Empréstimos</strong>
+                    <small>Gerencie as retiradas</small>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="books-section">
+
+            <div class="section-heading books-heading">
+                <div>
+                    <span class="section-subtitle">EXPLORE O ACERVO</span>
+                    <h2>Livros em destaque</h2>
+                </div>
+
+                <a th:href="@{/livros}" class="text-link">
+                    Ver todos <span>→</span>
+                </a>
+            </div>
+
+            <div class="books-grid">
+
+                <article class="book-card">
+                    <div class="book-cover cover-casmurro">
+                        <span>Dom<br>Casmurro</span>
+                        <small>Machado de Assis</small>
+                    </div>
+                    <div class="book-info">
+                        <h3>Dom Casmurro</h3>
+                        <p>Machado de Assis</p>
+                        <span class="stock-label">1 exemplar</span>
+                    </div>
+                </article>
+
+                <article class="book-card">
+                    <div class="book-cover cover-principe">
+                        <span>O Pequeno<br>Príncipe</span>
+                        <small>Antoine de Saint-Exupéry</small>
+                    </div>
+                    <div class="book-info">
+                        <h3>O Pequeno Príncipe</h3>
+                        <p>Antoine de Saint-Exupéry</p>
+                        <span class="stock-label">2 exemplares</span>
+                    </div>
+                </article>
+
+                <article class="book-card">
+                    <div class="book-cover cover-1984">
+                        <span>1984</span>
+                        <small>George Orwell</small>
+                    </div>
+                    <div class="book-info">
+                        <h3>1984</h3>
+                        <p>George Orwell</p>
+                        <span class="stock-label">2 exemplares</span>
+                    </div>
+                </article>
+
+                <article class="book-card">
+                    <div class="book-cover cover-cortico">
+                        <span>O Cortiço</span>
+                        <small>Aluísio Azevedo</small>
+                    </div>
+                    <div class="book-info">
+                        <h3>O Cortiço</h3>
+                        <p>Aluísio Azevedo</p>
+                        <span class="stock-label">3 exemplares</span>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            BiblioTec © 2026 — Gestão e conhecimento em um só lugar.
+        </footer>
+
+    </main>
+
+</div>
+
 </body>
 </html>

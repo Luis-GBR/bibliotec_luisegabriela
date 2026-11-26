@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: cabeca('Novo empréstimo')}"></head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BiblioTec</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a th:href="@{/}" class="nav-link">Início</a>
+            <a th:href="@{/livros}" class="nav-link">Livros</a>
+            <a th:href="@{/categorias}" class="nav-link">Categorias</a>
+            <a th:href="@{/leitores}" class="nav-link">Leitores</a>
+            <a th:href="@{/emprestimos}" class="nav-link active">Empréstimos</a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Novo empréstimo</h1>
+                <p class="page-subtitle">
+                    Selecione o livro e o leitor para registrar o empréstimo.
+                </p>
+            </div>
+        </header>
+
+        <section class="content-section">
+
+            <div class="section-heading">
+                <h2>Dados do empréstimo</h2>
+            </div>
+
+            <form class="modern-form"
+                  th:action="@{/emprestimos}"
+                  method="post">
+
+                <p class="error-message"
+                   th:if="${erro}"
+                   th:text="${erro}">
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-field full-width">
+
+                        <label for="livroId">Livro</label>
+
+                        <select id="livroId" name="livroId" required>
+
+                            <option value="">Selecione um livro...</option>
+
+                            <option th:each="l : ${livros}"
+                                    th:value="${l.id}"
+                                    th:selected="${l.id == livroId}"
+                                    th:text="${l.titulo + ' — disponíveis: ' + l.quantidadeDisponivel}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-field full-width">
+
+                        <label for="leitorId">Leitor</label>
+
+                        <select id="leitorId" name="leitorId" required>
+
+                            <option value="">Selecione um leitor...</option>
+
+                            <option th:each="l : ${leitores}"
+                                    th:value="${l.id}"
+                                    th:selected="${l.id == leitorId}"
+                                    th:text="${l.nome + ' (' + l.matricula + ')'}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="primary-button">
+                        Registrar empréstimo
+                    </button>
+
+                    <a class="secondary-button"
+                       th:href="@{/emprestimos}">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="page-footer">
+            BiblioTec — Sistema de gerenciamento da biblioteca.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,74 +1,175 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: cabeca('Livros')}"></head>
-    <meta charset="UTF-8">
-    <title>Cadastro de Livro | BiblioTec</title>
-</head>
+
+<head th:replace="~{fragments/layout :: cabeca('Cadastro de Livro')}"></head>
+
 <body>
-<nav th:replace="~{fragments/layout :: menu('livros')}"></nav>
-<h1>Cadastro de Livro</h1>
 
-<form th:action="@{/livros}" th:object="${livro}" method="post">
+<div class="dashboard">
 
-    <input type="hidden" th:field="*{id}">
+    <aside class="sidebar">
 
-    <label for="titulo">Título:</label>
-    <input type="text" id="titulo" th:field="*{titulo}">
-    <p th:if="${#fields.hasErrors('titulo')}"
-       th:errors="*{titulo}">
-        Erro no título
-    </p>
+        <div class="brand">
+            <div class="brand-icon">📚</div>
+            <div>
+                <h1>BiblioTec</h1>
+                <span>Gestão de biblioteca</span>
+            </div>
+        </div>
 
-    <label for="autor">Autor:</label>
-    <input type="text" id="autor" th:field="*{autor}">
-    <p th:if="${#fields.hasErrors('autor')}"
-       th:errors="*{autor}">
-        Erro no autor
-    </p>
+        <nav class="sidebar-nav">
 
-    <label for="isbn">ISBN:</label>
-    <input type="text" id="isbn" th:field="*{isbn}">
-    <p th:if="${#fields.hasErrors('isbn')}"
-       th:errors="*{isbn}">
-        Erro no ISBN
-    </p>
+            <a th:href="@{/}" class="nav-link">
+                <span>⌂</span> Início
+            </a>
 
-    <label for="anoPublicacao">Ano de publicação:</label>
-    <input type="number" id="anoPublicacao" th:field="*{anoPublicacao}">
-    <p th:if="${#fields.hasErrors('anoPublicacao')}"
-       th:errors="*{anoPublicacao}">
-        Erro no ano
-    </p>
+            <a th:href="@{/livros}" class="nav-link active">
+                <span>▤</span> Livros
+            </a>
 
-    <label for="quantidadeTotal">Quantidade total:</label>
-    <input type="number" id="quantidadeTotal" th:field="*{quantidadeTotal}">
-    <p th:if="${#fields.hasErrors('quantidadeTotal')}"
-       th:errors="*{quantidadeTotal}">
-        Erro na quantidade
-    </p>
+            <a th:href="@{/categorias}" class="nav-link">
+                <span>▦</span> Categorias
+            </a>
 
-    <label for="categoria">Categoria:</label>
-    <select id="categoria" th:field="*{categoria.id}">
-        <option value="">Selecione uma categoria</option>
-        <option th:each="categoria : ${categorias}"
-                th:value="${categoria.id}"
-                th:text="${categoria.nome}">
-        </option>
-    </select>
+            <a th:href="@{/leitores}" class="nav-link">
+                <span>♙</span> Leitores
+            </a>
 
-    <p th:if="${#fields.hasErrors('categoria.id')}"
-       th:errors="*{categoria.id}">
-        Erro na categoria
-    </p>
+            <a th:href="@{/emprestimos}" class="nav-link">
+                <span>⇄</span> Empréstimos
+            </a>
 
-    <button type="submit" class="botao">Salvar</button>
+        </nav>
 
-    <a class="botao botao-secundario" th:href="@{/livros}">
-        Cancelar
-    </a>
+        <div class="sidebar-footer">
+            BiblioTec © 2026
+        </div>
 
-</form>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <span class="page-subtitle">GERENCIAMENTO</span>
+                <h2>Cadastro de Livro</h2>
+                <p>Adicione uma nova obra ao acervo da biblioteca.</p>
+            </div>
+        </header>
+
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Informações do livro</h3>
+                    <p>Preencha os campos abaixo para cadastrar a obra.</p>
+                </div>
+            </div>
+
+            <form class="modern-form"
+                  th:action="@{/livros}"
+                  th:object="${livro}"
+                  method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label for="titulo">Título do livro</label>
+                        <input type="text" id="titulo" th:field="*{titulo}"
+                               placeholder="Digite o título do livro">
+
+                        <p class="form-error"
+                           th:if="${#fields.hasErrors('titulo')}"
+                           th:errors="*{titulo}"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="autor">Autor</label>
+                        <input type="text" id="autor" th:field="*{autor}"
+                               placeholder="Digite o nome do autor">
+
+                        <p class="form-error"
+                           th:if="${#fields.hasErrors('autor')}"
+                           th:errors="*{autor}"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="isbn">ISBN</label>
+                        <input type="text" id="isbn" th:field="*{isbn}"
+                               placeholder="Digite o ISBN">
+
+                        <p class="form-error"
+                           th:if="${#fields.hasErrors('isbn')}"
+                           th:errors="*{isbn}"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="anoPublicacao">Ano de publicação</label>
+                        <input type="number" id="anoPublicacao"
+                               th:field="*{anoPublicacao}"
+                               placeholder="Ex.: 2024">
+
+                        <p class="form-error"
+                           th:if="${#fields.hasErrors('anoPublicacao')}"
+                           th:errors="*{anoPublicacao}"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="quantidadeTotal">Quantidade total</label>
+                        <input type="number" id="quantidadeTotal"
+                               th:field="*{quantidadeTotal}"
+                               placeholder="Quantidade de exemplares">
+
+                        <p class="form-error"
+                           th:if="${#fields.hasErrors('quantidadeTotal')}"
+                           th:errors="*{quantidadeTotal}"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="categoria">Categoria</label>
+
+                        <select id="categoria" th:field="*{categoria.id}">
+                            <option value="">Selecione uma categoria</option>
+
+                            <option th:each="categoria : ${categorias}"
+                                    th:value="${categoria.id}"
+                                    th:text="${categoria.nome}">
+                            </option>
+                        </select>
+
+                        <p class="form-error"
+                           th:if="${#fields.hasErrors('categoria.id')}"
+                           th:errors="*{categoria.id}"></p>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="primary-button">
+                        Salvar livro
+                    </button>
+
+                    <a th:href="@{/livros}" class="secondary-button">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="page-footer">
+            BiblioTec — Organização e conhecimento em um só lugar.
+        </footer>
+
+    </main>
+
+</div>
 
 </body>
 </html>

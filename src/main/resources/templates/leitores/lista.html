@@ -6,61 +6,159 @@
 
 <body>
 
-<nav th:replace="~{fragments/layout :: menu('leitores')}"></nav>
+<div class="dashboard">
 
-<h1>Leitores da biblioteca</h1>
+    <aside class="sidebar">
 
-<div class="mensagem" th:if="${mensagem}" th:text="${mensagem}">
-    Mensagem de sucesso
-</div>
+        <div class="brand">
+            <div class="brand-icon">📚</div>
+            <div>
+                <h1>BiblioTec</h1>
+                <span>Gestão de biblioteca</span>
+            </div>
+        </div>
 
-<div class="barra">
-    <a class="botao" th:href="@{/leitores/novo}">
-        Novo leitor
-    </a>
-</div>
+        <nav class="sidebar-nav">
 
-<p th:if="${#lists.isEmpty(leitores)}">
-    Nenhum leitor cadastrado.
-</p>
-
-<table th:if="${!#lists.isEmpty(leitores)}">
-    <thead>
-    <tr>
-        <th>Nome</th>
-        <th>Matrícula</th>
-        <th>E-mail</th>
-        <th>Tipo</th>
-        <th>Ações</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    <tr th:each="leitor : ${leitores}">
-        <td th:text="${leitor.nome}">Nome</td>
-        <td th:text="${leitor.matricula}">Matrícula</td>
-        <td th:text="${leitor.email != null ? leitor.email : '-'}">E-mail</td>
-        <td th:text="${leitor.tipo.rotulo}">Aluno</td>
-
-        <td>
-            <a class="botao"
-               th:href="@{/leitores/{id}/editar(id=${leitor.id})}">
-                Editar
+            <a th:href="@{/}" class="nav-link">
+                <span>⌂</span> Início
             </a>
 
-            <form th:action="@{/leitores/{id}/excluir(id=${leitor.id})}"
-                  method="post"
-                  style="display:inline;"
-                  onsubmit="return confirm('Deseja realmente excluir este leitor?');">
+            <a th:href="@{/livros}" class="nav-link">
+                <span>▤</span> Livros
+            </a>
 
-                <button type="submit" class="botao botao-secundario">
-                    Excluir
-                </button>
-            </form>
-        </td>
-    </tr>
-    </tbody>
-</table>
+            <a th:href="@{/categorias}" class="nav-link">
+                <span>▦</span> Categorias
+            </a>
+
+            <a th:href="@{/leitores}" class="nav-link active">
+                <span>♙</span> Leitores
+            </a>
+
+            <a th:href="@{/emprestimos}" class="nav-link">
+                <span>⇄</span> Empréstimos
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            BiblioTec © 2026
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <span class="page-subtitle">GERENCIAMENTO</span>
+                <h2>Leitores</h2>
+                <p>Gerencie as pessoas cadastradas na biblioteca.</p>
+            </div>
+
+            <a th:href="@{/leitores/novo}" class="primary-button">
+                + Novo leitor
+            </a>
+        </header>
+
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Lista de leitores</h3>
+                    <p>Consulte os dados dos leitores cadastrados.</p>
+                </div>
+            </div>
+
+            <div th:if="${mensagem}"
+                 class="success-message"
+                 th:text="${mensagem}">
+                Mensagem
+            </div>
+
+            <div class="table-container">
+
+                <table class="modern-table">
+
+                    <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Matrícula</th>
+                        <th>E-mail</th>
+                        <th>Tipo</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="leitor : ${leitores}">
+
+                        <td class="book-title"
+                            th:text="${leitor.nome}">
+                            Nome
+                        </td>
+
+                        <td th:text="${leitor.matricula}">
+                            Matrícula
+                        </td>
+
+                        <td th:text="${leitor.email != null ? leitor.email : '-'}">
+                            E-mail
+                        </td>
+
+                        <td>
+                            <span class="category-tag"
+                                  th:text="${leitor.tipo.rotulo}">
+                                Aluno
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="table-actions">
+
+                                <a class="edit-button"
+                                   th:href="@{/leitores/{id}/editar(id=${leitor.id})}">
+                                    Editar
+                                </a>
+
+                                <form th:action="@{/leitores/{id}/excluir(id=${leitor.id})}"
+                                      method="post"
+                                      onsubmit="return confirm('Deseja realmente excluir este leitor?')">
+
+                                    <button type="submit" class="delete-button">
+                                        Excluir
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(leitores)}">
+                        <td colspan="5" class="empty-state">
+                            Nenhum leitor cadastrado.
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            BiblioTec — Organização e conhecimento em um só lugar.
+        </footer>
+
+    </main>
+
+</div>
 
 </body>
 </html>

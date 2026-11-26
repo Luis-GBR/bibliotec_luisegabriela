@@ -1,69 +1,158 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head th:replace="~{fragments/layout :: cabeca('Categorias')}"></head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Categorias - BiblioTec</title>
-  <link rel="stylesheet" th:href="@{/css/categorias.css}">
-</head>
+
 <body>
-<nav th:replace="~{fragments/layout :: menu('categorias')}"></nav>
-<h1>Lista de Categorias</h1>
 
-<p class="mensagem"
-   th:if="${mensagem}"
-   th:text="${mensagem}">
-  Mensagem
-</p>
+<div class="dashboard">
 
-<p class="mensagem mensagem-erro"
-   th:if="${erro}"
-   th:text="${erro}">
-  Erro
-</p>
+  <aside class="sidebar">
 
-<p class="barra">
-  <a class="botao" th:href="@{/categorias/nova}">
-    Nova categoria
-  </a>
-</p>
+    <div class="brand">
+      <div class="brand-icon">📚</div>
+      <div>
+        <h1>BiblioTec</h1>
+        <span>Gestão de biblioteca</span>
+      </div>
+    </div>
 
-<table border="1">
-  <thead>
-  <tr>
-    <th>ID</th>
-    <th>Nome</th>
-    <th>Descrição</th>
-    <th>Ações</th>
-  </tr>
-  </thead>
-
-  <tbody>
-  <tr th:each="categoria : ${categorias}">
-    <td th:text="${categoria.id}"></td>
-    <td th:text="${categoria.nome}"></td>
-    <td th:text="${categoria.descricao}"></td>
-
-    <td>
-      <a th:href="@{/categorias/{id}/editar(id=${categoria.id})}">
-        Editar
+    <nav class="sidebar-nav">
+      <a th:href="@{/}" class="nav-link">
+        <span>⌂</span> Início
       </a>
 
-      <form th:action="@{/categorias/{id}/excluir(id=${categoria.id})}"
-            method="post"
-            style="display:inline;">
+      <a th:href="@{/livros}" class="nav-link">
+        <span>▤</span> Livros
+      </a>
 
-        <button type="submit"
-                onclick="return confirm('Deseja excluir esta categoria?')">
-          Excluir
-        </button>
+      <a th:href="@{/categorias}" class="nav-link active">
+        <span>▦</span> Categorias
+      </a>
 
-      </form>
-    </td>
-  </tr>
-  </tbody>
-</table>
+      <a th:href="@{/leitores}" class="nav-link">
+        <span>♙</span> Leitores
+      </a>
+
+      <a th:href="@{/emprestimos}" class="nav-link">
+        <span>⇄</span> Empréstimos
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      BiblioTec © 2026
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="page-header">
+      <div>
+        <span class="page-subtitle">GERENCIAMENTO</span>
+        <h2>Categorias</h2>
+        <p>Organize os livros por seus diferentes gêneros e assuntos.</p>
+      </div>
+
+      <a th:href="@{/categorias/nova}" class="primary-button">
+        + Nova categoria
+      </a>
+    </header>
+
+    <section class="content-section">
+
+      <div class="section-heading">
+        <div>
+          <h3>Lista de categorias</h3>
+          <p>Consulte e gerencie as categorias cadastradas.</p>
+        </div>
+      </div>
+
+      <div th:if="${mensagem}"
+           class="success-message"
+           th:text="${mensagem}">
+        Mensagem
+      </div>
+
+      <div th:if="${erro}"
+           class="error-message"
+           th:text="${erro}">
+        Erro
+      </div>
+
+      <div class="table-container">
+
+        <table class="modern-table">
+
+          <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Ações</th>
+          </tr>
+          </thead>
+
+          <tbody>
+
+          <tr th:each="categoria : ${categorias}">
+
+            <td th:text="${categoria.id}">1</td>
+
+            <td class="book-title"
+                th:text="${categoria.nome}">
+              Romance
+            </td>
+
+            <td th:text="${categoria.descricao}">
+              Descrição da categoria
+            </td>
+
+            <td>
+              <div class="table-actions">
+
+                <a class="edit-button"
+                   th:href="@{/categorias/{id}/editar(id=${categoria.id})}">
+                  Editar
+                </a>
+
+                <form th:action="@{/categorias/{id}/excluir(id=${categoria.id})}"
+                      method="post"
+                      onsubmit="return confirm('Deseja excluir esta categoria?')">
+
+                  <button type="submit" class="delete-button">
+                    Excluir
+                  </button>
+
+                </form>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr th:if="${#lists.isEmpty(categorias)}">
+            <td colspan="4" class="empty-state">
+              Nenhuma categoria cadastrada.
+            </td>
+          </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <footer class="page-footer">
+      BiblioTec — Organização e conhecimento em um só lugar.
+    </footer>
+
+  </main>
+
+</div>
 
 </body>
 </html>
