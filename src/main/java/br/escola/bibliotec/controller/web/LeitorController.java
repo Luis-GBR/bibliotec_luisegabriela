@@ -1,6 +1,7 @@
 
 package br.escola.bibliotec.controller.web;
 
+import br.escola.bibliotec.exception.RegraNegocioException;
 import br.escola.bibliotec.model.Leitor;
 import br.escola.bibliotec.model.TipoLeitor;
 import br.escola.bibliotec.service.LeitorService;
@@ -113,12 +114,20 @@ public class LeitorController {
             @PathVariable Long id,
             RedirectAttributes redirectAttributes) {
 
-        leitorService.excluir(id);
+        try {
+            leitorService.excluir(id);
 
-        redirectAttributes.addFlashAttribute(
-                "mensagem",
-                "Leitor excluído com sucesso!"
-        );
+            redirectAttributes.addFlashAttribute(
+                    "mensagem",
+                    "Leitor excluído com sucesso!"
+            );
+
+        } catch (RegraNegocioException ex) {
+            redirectAttributes.addFlashAttribute(
+                    "mensagem",
+                    ex.getMessage()
+            );
+        }
 
         return "redirect:/leitores";
     }

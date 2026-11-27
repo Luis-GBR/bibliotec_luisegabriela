@@ -21,6 +21,10 @@ public interface EmprestimoRepository extends JpaRepository<Emprestimo, Long> {
 
     long countByLivroIdAndStatus(Long livroId, StatusEmprestimo status);
 
+    long countByLivroId(Long livroId);
+
+    long countByLeitorId(Long leitorId);
+
     @Query("""
             select e from Emprestimo e
             where e.status = :status

@@ -48,6 +48,14 @@ public class LivroService {
     }
 
     public void excluir(Long id) {
+        long emprestimos = emprestimoRepository.countByLivroId(id);
+
+        if (emprestimos > 0) {
+            throw new RegraNegocioException(
+                    "Não é possível excluir este livro, pois existem empréstimos vinculados a ele."
+            );
+        }
+
         livroRepository.deleteById(id);
     }
 

@@ -62,8 +62,17 @@ public class LivroController {
     @PostMapping("/{id}/excluir")
     public String excluir(@PathVariable Long id,
                           RedirectAttributes redirectAttributes) {
-        livroService.excluir(id);
-        redirectAttributes.addFlashAttribute("mensagem", "Livro excluído com sucesso!");
+        try {
+            livroService.excluir(id);
+            redirectAttributes.addFlashAttribute(
+                    "mensagem", "Livro excluído com sucesso!"
+            );
+        } catch (RegraNegocioException ex) {
+            redirectAttributes.addFlashAttribute(
+                    "mensagem", ex.getMessage()
+            );
+        }
+
         return "redirect:/livros";
     }
 

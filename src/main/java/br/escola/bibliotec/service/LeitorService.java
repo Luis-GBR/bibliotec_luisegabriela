@@ -1,7 +1,9 @@
 
 package br.escola.bibliotec.service;
 
+import br.escola.bibliotec.exception.RegraNegocioException;
 import br.escola.bibliotec.model.Leitor;
+import br.escola.bibliotec.repository.EmprestimoRepository;
 import br.escola.bibliotec.repository.LeitorRepository;
 import org.springframework.stereotype.Service;
 
@@ -12,9 +14,13 @@ import java.util.Optional;
 public class LeitorService {
 
     private final LeitorRepository leitorRepository;
+    private final EmprestimoRepository emprestimoRepository;
 
-    public LeitorService(LeitorRepository leitorRepository) {
+    public LeitorService(
+            LeitorRepository leitorRepository,
+            EmprestimoRepository emprestimoRepository) {
         this.leitorRepository = leitorRepository;
+        this.emprestimoRepository = emprestimoRepository;
     }
 
     public List<Leitor> listarTodos() {
@@ -34,6 +40,14 @@ public class LeitorService {
     }
 
     public void excluir(Long id) {
+        long emprestimos = emprestimoRepository.countByLeitorId(id);
+
+        if (emprestimos > 0) {
+            throw new RegraNegocioException(
+                    "Não é possível excluir este leitor, pois existem empréstimos vinculados a ele."
+            );
+        }
+
         leitorRepository.deleteById(id);
     }
 
