@@ -1,6 +1,7 @@
 
 package br.escola.bibliotec.controller.web;
 
+import br.escola.bibliotec.exception.RegraNegocioException;
 import br.escola.bibliotec.model.Categoria;
 import br.escola.bibliotec.model.Livro;
 import br.escola.bibliotec.service.CategoriaService;
@@ -86,7 +87,14 @@ public class LivroController {
             return formulario(model);
         }
 
-        livroService.salvar(livro);
+        try {
+            livroService.salvar(livro);
+        } catch (RegraNegocioException ex) {
+            resultado.rejectValue("quantidadeTotal", "quantidade.insuficiente",
+                    ex.getMessage());
+            return formulario(model);
+        }
+
         redirectAttributes.addFlashAttribute("mensagem", "Livro salvo com sucesso!");
         return "redirect:/livros";
     }

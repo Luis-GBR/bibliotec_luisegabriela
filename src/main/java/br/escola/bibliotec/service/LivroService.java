@@ -1,7 +1,10 @@
 
 package br.escola.bibliotec.service;
 
+import br.escola.bibliotec.exception.RegraNegocioException;
 import br.escola.bibliotec.model.Livro;
+import br.escola.bibliotec.model.StatusEmprestimo;
+import br.escola.bibliotec.repository.EmprestimoRepository;
 import br.escola.bibliotec.repository.LivroRepository;
 import org.springframework.stereotype.Service;
 
@@ -12,9 +15,13 @@ import java.util.Optional;
 public class LivroService {
 
     private final LivroRepository livroRepository;
+    private final EmprestimoRepository emprestimoRepository;
 
-    public LivroService(LivroRepository livroRepository) {
+    public LivroService(
+            LivroRepository livroRepository,
+            EmprestimoRepository emprestimoRepository) {
         this.livroRepository = livroRepository;
+        this.emprestimoRepository = emprestimoRepository;
     }
 
     public List<Livro> listarTodos() {
@@ -28,12 +35,14 @@ public class LivroService {
 
         return livroRepository.findByTituloContainingIgnoreCaseOrderByTituloAsc(titulo.trim());
     }
+
     public boolean isbnJaExiste(Livro livro) {
         Optional<Livro> encontrado = livroRepository.findByIsbn(livro.getIsbn());
 
         return encontrado.isPresent()
                 && !encontrado.get().getId().equals(livro.getId());
     }
+
     public Optional<Livro> buscarPorId(Long id) {
         return livroRepository.findById(id);
     }
@@ -49,9 +58,22 @@ public class LivroService {
         if (livro.getId() == null) {
             livro.setQuantidadeDisponivel(livro.getQuantidadeTotal());
         } else {
-            Livro atual = livroRepository.findById(livro.getId()).orElseThrow();
-            int emprestados = atual.getQuantidadeTotal() - atual.getQuantidadeDisponivel();
-            livro.setQuantidadeDisponivel(livro.getQuantidadeTotal() - emprestados);
+            long ativos = emprestimoRepository
+                    .countByLivroIdAndStatus(
+                            livro.getId(),
+                            StatusEmprestimo.ATIVO
+                    );
+
+            if (livro.getQuantidadeTotal() < ativos) {
+                throw new RegraNegocioException(
+                        "O total não pode ser menor que os "
+                                + ativos + " exemplares emprestados"
+                );
+            }
+
+            livro.setQuantidadeDisponivel(
+                    (int) (livro.getQuantidadeTotal() - ativos)
+            );
         }
 
         livroRepository.save(livro);
