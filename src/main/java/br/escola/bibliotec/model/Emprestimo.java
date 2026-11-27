@@ -89,4 +89,8 @@ public class Emprestimo {
     private StatusEmprestimo status;
 
     // Gere os getters e setters pelo IntelliJ.
+    public boolean isAtrasado() {
+        return status == StatusEmprestimo.ATIVO
+                && dataPrevistaDevolucao.isBefore(LocalDate.now());
+    }
 }

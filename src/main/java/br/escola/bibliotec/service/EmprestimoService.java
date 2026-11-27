@@ -1,3 +1,4 @@
+
 package br.escola.bibliotec.service;
 
 import br.escola.bibliotec.exception.RegraNegocioException;
@@ -29,8 +30,31 @@ public class EmprestimoService {
         this.leitorRepository = leitorRepository;
     }
 
+    // Lista todos os empréstimos
     public List<Emprestimo> listarTodos() {
         return emprestimoRepository.findAllByOrderByDataEmprestimoDescIdDesc();
+    }
+
+    // Lista os empréstimos atrasados
+    public List<Emprestimo> listarAtrasados() {
+        return emprestimoRepository.buscarAtrasados(
+                StatusEmprestimo.ATIVO,
+                LocalDate.now()
+        );
+    }
+
+    // Lista os empréstimos ativos
+    public List<Emprestimo> listarAtivos() {
+        return emprestimoRepository.findByStatusOrderByDataEmprestimoDescIdDesc(
+                StatusEmprestimo.ATIVO
+        );
+    }
+
+    // Lista os empréstimos devolvidos
+    public List<Emprestimo> listarDevolvidos() {
+        return emprestimoRepository.findByStatusOrderByDataEmprestimoDescIdDesc(
+                StatusEmprestimo.DEVOLVIDO
+        );
     }
 
     @Transactional
@@ -45,10 +69,12 @@ public class EmprestimoService {
         }
 
         Livro livro = livroRepository.findById(livroId)
-                .orElseThrow(() -> new RegraNegocioException("Livro não encontrado"));
+                .orElseThrow(() ->
+                        new RegraNegocioException("Livro não encontrado"));
 
         Leitor leitor = leitorRepository.findById(leitorId)
-                .orElseThrow(() -> new RegraNegocioException("Leitor não encontrado"));
+                .orElseThrow(() ->
+                        new RegraNegocioException("Leitor não encontrado"));
 
         // RN01
         if (livro.getQuantidadeDisponivel() <= 0) {
@@ -62,10 +88,13 @@ public class EmprestimoService {
 
         if (ativos >= LIMITE_ATIVOS) {
             throw new RegraNegocioException(
-                    "Limite de " + LIMITE_ATIVOS + " empréstimos ativos atingido");
+                    "Limite de " + LIMITE_ATIVOS
+                            + " empréstimos ativos atingido");
         }
 
-        livro.setQuantidadeDisponivel(livro.getQuantidadeDisponivel() - 1);
+        livro.setQuantidadeDisponivel(
+                livro.getQuantidadeDisponivel() - 1);
+
         livroRepository.save(livro);
 
         LocalDate hoje = LocalDate.now();
@@ -74,7 +103,8 @@ public class EmprestimoService {
         emprestimo.setLivro(livro);
         emprestimo.setLeitor(leitor);
         emprestimo.setDataEmprestimo(hoje);
-        emprestimo.setDataPrevistaDevolucao(hoje.plusDays(PRAZO_EM_DIAS));
+        emprestimo.setDataPrevistaDevolucao(
+                hoje.plusDays(PRAZO_EM_DIAS));
         emprestimo.setStatus(StatusEmprestimo.ATIVO);
 
         emprestimoRepository.save(emprestimo);

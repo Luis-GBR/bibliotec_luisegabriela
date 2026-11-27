@@ -1143,4 +1143,25 @@ body {
         }
     }
 
+
+    /* Destaque dos empréstimos atrasados */
+    .modern-table tbody tr.linha-atrasada,
+    .modern-table tbody tr.linha-atrasada td {
+        background-color: #f8d7d3 !important;
+        color: #7a1f17 !important;
+    }
+
+    .modern-table tbody tr.linha-atrasada:hover,
+    .modern-table tbody tr.linha-atrasada:hover td {
+        background-color: #f1b9b2 !important;
+    }
+    .modern-table tr.linha-atrasada td {
+        background-color: #f8d7d3 !important;
+        color: #7a1f17 !important;
+        font-weight: bold;
+    }
+
+    .modern-table tr.linha-atrasada:hover td {
+        background-color: #f1b9b2 !important;
+    }
 }

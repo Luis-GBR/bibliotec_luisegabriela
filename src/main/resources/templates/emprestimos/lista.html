@@ -29,7 +29,8 @@
 
         <header class="page-header">
             <div>
-                <h1>Empréstimos</h1>
+                <h1 th:text="${titulo}">Empréstimos</h1>
+
                 <p class="page-subtitle">
                     Gerencie os empréstimos e as devoluções da biblioteca.
                 </p>
@@ -54,6 +55,13 @@
 
             <div class="section-heading">
                 <h2>Empréstimos registrados</h2>
+            </div>
+
+            <div class="filter-links">
+                <a th:href="@{/emprestimos}">Todos</a>
+                <a th:href="@{/emprestimos/ativos}">Ativos</a>
+                <a th:href="@{/emprestimos/atrasados}">Atrasados</a>
+                <a th:href="@{/emprestimos/devolvidos}">Devolvidos</a>
             </div>
 
             <div class="empty-state"
@@ -83,7 +91,8 @@
 
                     <tbody>
 
-                    <tr th:each="e : ${emprestimos}">
+                    <tr th:each="e : ${emprestimos}"
+                        th:classappend="${e.atrasado} ? 'linha-atrasada' : ''">
 
                         <td th:text="${e.id}"></td>
 
@@ -103,7 +112,7 @@
 
                         <td>
                             <span class="availability-tag"
-                                  th:text="${e.status.rotulo}">
+                                  th:text="${e.atrasado} ? 'Atrasado' : e.status.rotulo">
                             </span>
                         </td>
 
@@ -138,6 +147,18 @@
     </main>
 
 </div>
+
+<style>
+    .modern-table tr.linha-atrasada td {
+        background-color: #f8d7d3 !important;
+        color: #7a1f17 !important;
+        font-weight: bold;
+    }
+
+    .modern-table tr.linha-atrasada:hover td {
+        background-color: #f1b9b2 !important;
+    }
+</style>
 
 </body>
 </html>

@@ -1,3 +1,4 @@
+
 package br.escola.bibliotec.controller.web;
 
 import br.escola.bibliotec.exception.RegraNegocioException;
@@ -25,9 +26,35 @@ public class EmprestimoController {
         this.leitorService = leitorService;
     }
 
+    // Lista todos os empréstimos
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("emprestimos", emprestimoService.listarTodos());
+        model.addAttribute("titulo", "Empréstimos");
+        return "emprestimos/lista";
+    }
+
+    // Lista empréstimos atrasados
+    @GetMapping("/atrasados")
+    public String atrasados(Model model) {
+        model.addAttribute("emprestimos", emprestimoService.listarAtrasados());
+        model.addAttribute("titulo", "Empréstimos atrasados");
+        return "emprestimos/lista";
+    }
+
+    // Lista empréstimos ativos
+    @GetMapping("/ativos")
+    public String ativos(Model model) {
+        model.addAttribute("emprestimos", emprestimoService.listarAtivos());
+        model.addAttribute("titulo", "Empréstimos ativos");
+        return "emprestimos/lista";
+    }
+
+    // Lista empréstimos devolvidos
+    @GetMapping("/devolvidos")
+    public String devolvidos(Model model) {
+        model.addAttribute("emprestimos", emprestimoService.listarDevolvidos());
+        model.addAttribute("titulo", "Empréstimos devolvidos");
         return "emprestimos/lista";
     }
 
